@@ -35,4 +35,15 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (e, i) { e.style.transitionDelay = (i % 4) * 60 + "ms"; io.observe(e); });
   } else els.forEach(function (e) { e.classList.add("in"); });
+
+  /* ads: if a visitor came from an ad link (?ad=name), tag WhatsApp messages with it so each chat shows which ad brought it */
+  var ad = "";
+  try { ad = (new URLSearchParams(location.search).get("ad") || "").replace(/[^\w-]/g, "").slice(0, 30); } catch (e) {}
+  try { if (ad) sessionStorage.setItem("vt-ad", ad); else ad = sessionStorage.getItem("vt-ad") || ""; } catch (e) {}
+  if (ad) document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href), t = u.searchParams.get("text") || "";
+      a.href = "https://wa.me" + u.pathname + "?text=" + encodeURIComponent(t + " (ref: " + ad + ")");
+    } catch (e) {}
+  });
 })();

@@ -14,7 +14,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "tools" / "products.json").read_text())
 SITE = "https://odhis.co.ke"
-V = {"css": 4, "js": 6}
+V = {"css": 4, "js": 7}
 PAGES = ["", "products/", "how/", "about/"]  # + one per product, for the sitemap  # bump when site.css / site.js change, so phones fetch the new files
 STATUS = {"ready": "Ready", "build": "In build", "soon": "Coming soon"}
 WA = DATA["contact"]["whatsapp"]
